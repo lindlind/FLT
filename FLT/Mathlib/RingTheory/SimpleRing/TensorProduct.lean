@@ -14,6 +14,8 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.SimpleRing.Congr
+public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.TwoSidedIdeal.Instances
 
 /-!
@@ -215,3 +217,9 @@ instance TensorProduct.simple {A B : Type*} [Ring A] [IsSimpleRing A] [Algebra K
     rw [← TwoSidedIdeal.one_mem_iff, ← TensorProduct.map_comap_eq K _ _ I, h,
       TwoSidedIdeal.map]
     exact TwoSidedIdeal.subset_span ⟨1, by simp [Algebra.TensorProduct.one_def]⟩
+
+instance IsSimpleRing.baseChange {L : Type*} [Field L] [Algebra K L]
+    {D : Type*} [Ring D] [Algebra K D] [Algebra.IsCentral K D] [IsSimpleRing D] :
+    IsSimpleRing (L ⊗[K] D) :=
+  haveI : IsSimpleRing L := DivisionRing.isSimpleRing L
+  IsSimpleRing.of_ringEquiv (Algebra.TensorProduct.comm K D L).toRingEquiv inferInstance

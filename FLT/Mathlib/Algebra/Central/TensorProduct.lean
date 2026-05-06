@@ -80,7 +80,7 @@ lemma Subalgebra.center_tensorProduct
   have := Subalgebra.center_tensorProduct_eq_inf (k := k) (A := A) (B := B)
   simp_all [Subalgebra.tensorProduct_inf_eq_range_map]
 
-instance (k A B : Type*) [Field k] [CommRing A] [Ring B]
+instance Algebra.IsCentral.baseChange (k A B : Type*) [Field k] [CommRing A] [Ring B]
     [Algebra k A] [Algebra k B]
     [Algebra.IsCentral k B] :
     Algebra.IsCentral A (A ⊗[k] B) := ⟨fun x hx ↦ by
